@@ -9,6 +9,12 @@ class Settings(BaseSettings):
     debug: bool = True
 
     database_url: PostgresDsn
+    test_database_url: PostgresDsn
+    load_test_database_url: PostgresDsn
+    refresh_token_expire_days: int
+    access_token_expire_minutes: int
+    secrete_key: str
+    algorithm: str
 
     model_config = SettingsConfigDict(
         env_file=".env",

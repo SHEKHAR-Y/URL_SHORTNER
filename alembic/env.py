@@ -9,6 +9,9 @@ from app.core.database import Base
 from app.core.config import get_settings
 
 from app.models.auth import User
+from app.models.token import RefreshToken
+from app.models.link import URL
+
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
