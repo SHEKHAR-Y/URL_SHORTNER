@@ -8,3 +8,6 @@ class LinkResponse(BaseModel):
     id: UUID = Field(title="new link")
     original: str = Field(title="original url")
     shortened_url: str = Field(title="new url")
+
+class URLId(BaseModel):
+    id: UUID = Field(title="url id")

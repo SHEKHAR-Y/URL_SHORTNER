@@ -15,6 +15,22 @@ services:
       db:
         condition: service_healthy
 
+  # api_load_test:
+  #   build :
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   command: >
+  #     sh -c "alembic upgrade head &&
+  #            uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload" 
+  #   container_name: url_shortener_load_test
+  #   ports:
+  #     - "8001:8000"
+  #   environment:
+  #     - DATABASE_URL=${load_test_database_url}
+  #   depends_on:
+  #     db_load_test:
+  #       condition: service_healthy
+
   db:
     image: postgres:17
     container_name: url_shortener_db
@@ -32,5 +48,22 @@ services:
       timeout: 5s
       retries: 5
 
+  # db_load_test:
+  #   image: postgres:17
+  #   container_name: url_shortener_db_load_test
+  #   volumes:
+  #     - pgdata_load_test_data:/var/lib/postgresql/data
+  #   environment:
+  #     - POSTGRES_USER=${postgres_user}
+  #     - POSTGRES_PASSWORD=${postgres_password}
+  #     - POSTGRES_DB=${postgres_load_test_db}
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U ${postgres_user}"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+
 volumes:
-  pgdata : 
+  pgdata :
+  pgdata_load_test_data: 

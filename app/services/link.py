@@ -30,10 +30,10 @@ class URL_Service():
     async def get_original_url(self, url_id: str) -> str:
         # check if the id exist 
         async with db_exception_handler(db=self.db):
-            url = await self.repo.check_url(UUID(url_id))
+            url = await self.repo.check_url(url_id)
             if url is not None:
                 # if exist then increment the click_count 
-                await self.repo.increment_click_count(url_id=UUID(url_id))
+                await self.repo.increment_click_count(url_id=url_id)
 
                 # return the original url 
                 original_url = url.original

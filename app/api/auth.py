@@ -10,7 +10,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 
 router = APIRouter()
 
-@router.post("/v1/signup", status_code=status.HTTP_200_OK)
+@router.post("/v1/signup", status_code=status.HTTP_201_CREATED)
 async def signin(request: Request, signin_request: SigninRequest, db: AsyncSession = Depends(get_db)):
     auth_serivce = AuthService(db)
     result = await auth_serivce.signin(signin_request)
