@@ -16,8 +16,8 @@ class URLShortenerUser(HttpUser):
         if not CSV_FILE.exists():
             raise FileNotFoundError(f"CSV not found: {CSV_FILE}")
 
-        elif not URL_CSV_FILE.exists():
-            raise FileNotFoundError(f"URL CSV not found: {URL_CSV_FILE}")
+        # elif not URL_CSV_FILE.exists():
+        #     raise FileNotFoundError(f"URL CSV not found: {URL_CSV_FILE}")
 
         
         with CSV_FILE.open("r", newline="", encoding="utf-8-sig") as file:
@@ -32,20 +32,20 @@ class URLShortenerUser(HttpUser):
             if not self.url_ids:
                 raise ValueError("No URL IDs found in CSV")
 
-        with URL_CSV_FILE.open("r", newline="", encoding="utf-8-sig") as file:
-            reader = csv.DictReader(file)
+        # with URL_CSV_FILE.open("r", newline="", encoding="utf-8-sig") as file:
+        #     reader = csv.DictReader(file)
 
-            self.url = [
-                row["url"].strip().lower()
-                for row in reader
-                if row.get("url")
-            ]
+        #     self.url = [
+        #         row["url"].strip().lower()
+        #         for row in reader
+        #         if row.get("url")
+        #     ]
 
 
-            if not self.url:
-                raise ValueError("NO URLS found in csv")
+        #     if not self.url:
+        #         raise ValueError("NO URLS found in csv")
 
-    @task(7)
+    @task
     def open_shortened_url(self):
         url_id = random.choice(self.url_ids)
 
@@ -56,9 +56,9 @@ class URLShortenerUser(HttpUser):
         )
 
 
-    @task(3)
-    def create_shortened_url(self):
-        ...
-        # load random users form the csv file
-        # take the token and user id 
-        # create the shortened url
+    # @task(3)
+    # def create_shortened_url(self):
+    #     ...
+    #     # load random users form the csv file
+    #     # take the token and user id 
+    #     # create the shortened url

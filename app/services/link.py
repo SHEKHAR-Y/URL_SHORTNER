@@ -2,14 +2,14 @@ from uuid import UUID, uuid4
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.auth import User
 from app.models.link import URL
-from app.repo.link import URL_Repo
+from app.repo.link import URLRepo
 from app.core.exception import URLNotFoundOrExpired
 from app.core.exception_handler import db_exception_handler
 
 class URL_Service():
     def __init__(self, db: AsyncSession):
         self.db = db
-        self.repo = URL_Repo(self.db)
+        self.repo = URLRepo(self.db)
 
     async def shorten_url_service(self, original_url: str, current_user: User) -> URL | None:
         user_id = current_user.id
