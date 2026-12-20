@@ -1,8 +1,8 @@
 from fastapi import FastAPI, Request, status
 
-from app.api.reduce import router as reduce_url_router
-from app.api.auth import router as auth_router
-from app.api.redirect import router as redirect_router
+from app.api.url.reduce import router as reduce_url_router
+from app.api.auth.auth import router as auth_router
+from app.api.url.redirect import router as redirect_router
 from app.api.stats.url import router as stats_router
 
 from app.core.exception import (UserNotAuthorized, InvalidCredentials, UserNotFound, UserAlreadyExist, UserNotAuthenticated, URLNotFoundOrExpired)
