@@ -24,6 +24,5 @@ async def reduce(request: Request, data: Link, current_user = Depends(get_curren
     return LinkResponse(
         id=result.id,
         original=result.original,
-        shortened_url=f"{request.base_url}api/{result.id}"
-)
-
+        shortened_url=f"{request.base_url}{result.id}"
+    )

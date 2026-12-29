@@ -45,5 +45,3 @@ async def login(request: Request, response: Response, login_request: OAuth2Passw
         )
     
     return token
-
-
