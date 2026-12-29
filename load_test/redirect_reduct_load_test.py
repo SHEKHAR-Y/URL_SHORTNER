@@ -56,9 +56,9 @@ class URLShortenerUser(HttpUser):
         )
 
 
-    # @task(3)
-    # def create_shortened_url(self):
-    #     ...
-    #     # load random users form the csv file
-    #     # take the token and user id 
-    #     # create the shortened url
+    @task(3)
+    def create_shortened_url(self):
+        ...
+        # load random users form the csv file
+        # take the token and user id 
+        # create the shortened url
